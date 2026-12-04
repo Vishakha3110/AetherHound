@@ -4,6 +4,7 @@ from signal_simulator import (
     generate_acoustic_signal
 )
 
+from anomaly_report import generate_report
 from anomaly_detector import detect_anomalies
 
 from signal_processor import (
@@ -49,6 +50,7 @@ print("\n========== DETECTION RESULTS ==========")
 
 print("RF anomalies:", len(rf_anomalies))
 print("Acoustic anomalies:", len(acoustic_anomalies))
+generate_report(rf_anomalies, acoustic_anomalies)
 
 print("RF frequency values:", len(rf_frequencies))
 print("Acoustic frequency values:", len(audio_frequencies))
