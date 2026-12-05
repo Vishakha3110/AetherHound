@@ -13,6 +13,7 @@ from signal_processor import (
 )
 
 from signal_visualizer import visualize_signals
+from csv_report import export_csv_report
 
 
 print("====================================")
@@ -51,6 +52,7 @@ print("\n========== DETECTION RESULTS ==========")
 print("RF anomalies:", len(rf_anomalies))
 print("Acoustic anomalies:", len(acoustic_anomalies))
 generate_report(rf_anomalies, acoustic_anomalies)
+export_csv_report(rf_anomalies, acoustic_anomalies)
 
 print("RF frequency values:", len(rf_frequencies))
 print("Acoustic frequency values:", len(audio_frequencies))
