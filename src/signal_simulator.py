@@ -3,15 +3,14 @@ import random
 import math
 
 
-def generate_rf_signal(samples=100):
+def generate_rf_signal(samples=100, include_anomalies=True):
     """Generate simulated RF signal data."""
     signal = []
 
     for i in range(samples):
         value = random.uniform(0.1, 0.5)
 
-        # Add an artificial signal spike
-        if 40 <= i <= 45:
+        if include_anomalies and 40 <= i <= 45:
             value += 2.0
 
         signal.append(value)
@@ -19,15 +18,14 @@ def generate_rf_signal(samples=100):
     return signal
 
 
-def generate_acoustic_signal(samples=100):
+def generate_acoustic_signal(samples=100, include_anomalies=True):
     """Generate simulated acoustic signal data."""
     signal = []
 
     for i in range(samples):
         value = math.sin(i * 0.2) * 0.2
 
-        # Add artificial acoustic pulses
-        if 30 <= i <= 35:
+        if include_anomalies and 30 <= i <= 35:
             value += 1.0
 
         signal.append(value)
